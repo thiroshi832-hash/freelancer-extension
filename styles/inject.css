@@ -1,0 +1,42 @@
+/* Injected into Freelancer pages by the content scripts.
+   The bid-helper UI now lives in the side panel (sidepanel/*); this file only
+   styles the feed match badges/outlines and the "show submit button" pulse. */
+
+.fbh-badge {
+  display: inline-block;
+  background: #16a34a;
+  color: #fff;
+  font: 600 11px/1 system-ui, sans-serif;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin: 4px 6px 4px 0;
+  vertical-align: middle;
+}
+.fbh-badge.fbh-safe { background: #16a34a; }
+.fbh-badge.fbh-caution { background: #d97706; }
+.fbh-badge.fbh-risk { background: #dc2626; }
+
+.fbh-match-safe {
+  outline: 2px solid #16a34a; outline-offset: -2px;
+  background: rgba(22, 163, 74, 0.04);
+}
+.fbh-match-caution {
+  outline: 2px solid #d97706; outline-offset: -2px;
+  background: rgba(217, 119, 6, 0.04);
+}
+.fbh-match-risk {
+  outline: 2px solid #dc2626; outline-offset: -2px;
+  background: rgba(220, 38, 38, 0.05);
+}
+
+/* Highlights Freelancer's own submit button when the panel says "show submit". */
+.fbh-pulse {
+  animation: fbh-pulse 1s ease-in-out 3;
+  outline: 3px solid #16a34a !important;
+  outline-offset: 4px !important;
+  border-radius: 4px;
+}
+@keyframes fbh-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(22,163,74,.6); }
+  50% { box-shadow: 0 0 0 12px rgba(22,163,74,0); }
+}

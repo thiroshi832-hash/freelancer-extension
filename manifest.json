@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Freelancer Bid Helper",
+  "version": "0.1.0",
+  "description": "Match projects on Freelancer.com and pre-fill bids. You still click Submit.",
+  "permissions": ["storage", "notifications", "sidePanel"],
+  "host_permissions": [
+    "https://*.freelancer.com/*",
+    "https://freelancer.com/*",
+    "https://api.openai.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Freelancer Bid Helper",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.freelancer.com/*",
+        "https://freelancer.com/*"
+      ],
+      "js": [
+        "lib/storage.js",
+        "lib/currency.js",
+        "lib/matcher.js",
+        "lib/scamRules.js",
+        "lib/bidStrategy.js",
+        "content-feed.js",
+        "content-project.js",
+        "content-profile.js"
+      ],
+      "css": ["styles/inject.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

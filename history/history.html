@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bid history — Bid Helper</title>
+  <link rel="stylesheet" href="history.css" />
+</head>
+<body>
+  <main>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle dark / light">&#127769;</button>
+    <h1>Bid history</h1>
+    <p class="lead" id="lead">Every project you placed a bid on, with the proposal that went out. Add notes to track follow-ups.</p>
+
+    <div class="toolbar">
+      <input id="search" type="text" placeholder="Search title, skills or notes…" autocomplete="off" />
+      <button id="clear-all">Clear all</button>
+    </div>
+
+    <div id="empty" class="empty" hidden>No bids saved yet. Place a bid from the side panel and it shows up here.</div>
+    <div id="list" class="list"></div>
+  </main>
+
+  <script src="../lib/storage.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>

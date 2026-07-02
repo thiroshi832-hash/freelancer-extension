@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bid Helper · Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <main>
+    <button id="theme-toggle" class="theme-toggle" title="Toggle dark / light">&#127769;</button>
+    <h1>Freelancer Bid Helper</h1>
+    <p class="lead">Match projects on the feed and pre-fill bids on project pages. You always click Place Bid yourself.</p>
+
+    <section>
+      <h2>OpenAI API</h2>
+      <label>API key
+        <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+      </label>
+      <label>Model
+        <select id="model">
+          <option value="gpt-4o-mini">gpt-4o-mini (fast, cheap)</option>
+          <option value="gpt-4o">gpt-4o (balanced)</option>
+          <option value="gpt-4-turbo">gpt-4-turbo</option>
+          <option value="gpt-4.1">gpt-4.1</option>
+        </select>
+      </label>
+      <p class="hint">Stored in chrome.storage.local on your machine only. Get a key at platform.openai.com/api-keys.</p>
+    </section>
+
+    <section>
+      <h2>Your profile</h2>
+      <p class="hint">Capture this from your Freelancer profile page via the side panel ("Get profile from this page"), or edit it here.</p>
+      <label>Role <input id="role" type="text" /></label>
+      <label>Years experience <input id="experienceYears" type="number" min="0" /></label>
+      <label>Core skills (comma-separated) <input id="coreSkills" type="text" /></label>
+      <label>Hourly rate USD <input id="hourlyRate" type="number" min="0" /></label>
+      <label>Display name on bids <input id="yourName" type="text" /></label>
+    </section>
+
+    <section>
+      <h2>Match criteria</h2>
+      <label>Skills (any of, comma-separated) <input id="skills" type="text" /></label>
+      <label>Keywords (any in title/desc) <input id="keywords" type="text" /></label>
+      <label>Exclude keywords <input id="excludeKeywords" type="text" /></label>
+      <label>Exclude skills <input id="excludeSkills" type="text" /></label>
+      <div class="row">
+        <label>Budget min $ <input id="budgetMin" type="number" min="0" /></label>
+        <label>Budget max $ <input id="budgetMax" type="number" min="0" /></label>
+        <label>Hourly min $ <input id="hourlyMin" type="number" min="0" /></label>
+      </div>
+      <label>Project type
+        <select id="projectType">
+          <option value="any">Any</option>
+          <option value="fixed">Fixed price</option>
+          <option value="hourly">Hourly</option>
+        </select>
+      </label>
+      <label>Exclude countries (comma-separated) <input id="excludeCountries" type="text" /></label>
+      <label class="check"><input id="verifiedOnly" type="checkbox" /> Only verified clients</label>
+    </section>
+
+    <section>
+      <h2>Scam check &amp; alerts</h2>
+      <label class="check"><input id="autoVerifyOnProjectPage" type="checkbox" /> Auto-run AI verification when I open a project page</label>
+      <label class="check"><input id="autoDraftOnProjectPage" type="checkbox" /> Auto-draft proposal with AI from project description (skipped if recommendation is "skip")</label>
+      <label class="check"><input id="autoOpenSafeMatches" type="checkbox" /> Auto-open new safe matches in a new tab from the feed</label>
+      <label class="check"><input id="autoFillBidForm" type="checkbox" /> Auto-fill bid form on safe project pages</label>
+      <label class="check"><input id="showSubmitAlert" type="checkbox" /> Show "Ready to submit" dialog with project title + budget after auto-fill</label>
+      <label class="check"><input id="notifyOnStrongMatch" type="checkbox" /> Show desktop notification on safe matches in the feed</label>
+      <label class="check"><input id="notifyOnNewProject" type="checkbox" /> Show a desktop notification for every new project posted to the feed</label>
+      <p class="hint">New-project alerts fire only for projects that appear after the page loads, while you're near the top of the feed (so scrolling doesn't spam you), and each project alerts only once. Keep a Freelancer search/feed tab open to receive them.</p>
+      <div class="warn-box">
+        <label class="check"><input id="autoClickSubmit" type="checkbox" /> <strong>⚠ Auto-click submit button after countdown (risky)</strong></label>
+        <p class="hint" style="color:#991b1b;margin-top:6px;">
+          Freelancer's terms forbid automated bidding. Auto-click can trigger detection (bid-timing patterns, no mouse movement) and risk account suspension. Only fires when AI recommendation is "bid". A countdown dialog lets you cancel.
+        </p>
+        <label>Countdown seconds before auto-click <input id="autoClickSubmitDelay" type="number" min="2" max="30" /></label>
+      </div>
+      <div class="row">
+        <label>Min profile fit to mark "Ready to bid" (0-100) <input id="minProfileFit" type="number" min="0" max="100" /></label>
+        <label>Max AI scam risk to mark "Ready to bid" (0-100) <input id="maxScamRisk" type="number" min="0" max="100" /></label>
+        <label>Max local scam score for notifications (0-100) <input id="maxLocalScamScore" type="number" min="0" max="100" /></label>
+      </div>
+      <p class="hint">Feed cards get a green/yellow/red border. On project pages, the AI scores profile fit and scam risk before you bid. Verification still requires you to click Place Bid yourself.</p>
+    </section>
+
+    <section>
+      <h2>Bid strategy</h2>
+      <p class="hint">The extension auto-calculates a bid built to win: <strong>amount</strong> = (100 - margin)% of the project's average bid price, clamped to its budget range (or the lower part of the range when no average is shown). <strong>Days</strong> is estimated from the project description, kept as short as is credible. Both are pushed more aggressively (lower price, faster delivery) when your captured standing is weak &mdash; new account, few reviews, or low rating &mdash; and relaxed once you have a track record. Margin below is your baseline edge.</p>
+      <div class="row">
+        <label>% below average bid (competitive edge, 0-30) <input id="marginPercent" type="number" min="0" max="30" /></label>
+        <label>Default delivery days (used if scope can't be inferred) <input id="deliveryDays" type="number" min="1" max="60" /></label>
+      </div>
+    </section>
+
+    <footer>
+      <button id="save" class="primary">Save</button>
+      <span id="saved" class="saved-flash" hidden>Saved.</span>
+    </footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

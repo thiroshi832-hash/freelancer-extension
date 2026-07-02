@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Bid Helper</h1>
+    <label class="switch">
+      <input id="enabled" type="checkbox" />
+      <span>On</span>
+    </label>
+  </header>
+  <div id="api-warn" class="warn" hidden>No API key set. AI proposals and verification are disabled until you add one in Settings.</div>
+  <section>
+    <h2>Recent matches</h2>
+    <ul id="matches"></ul>
+  </section>
+  <div class="test-row">
+    <button id="test-notif">🔔 Test Windows notification</button>
+    <div id="test-result" class="test-result"></div>
+  </div>
+  <footer>
+    <button id="open-history">Bid history</button>
+    <button id="open-options">Settings</button>
+    <button id="clear">Clear matches</button>
+  </footer>
+  <script src="popup.js"></script>
+</body>
+</html>

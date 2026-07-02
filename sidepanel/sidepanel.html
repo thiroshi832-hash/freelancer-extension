@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Bid Helper</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header id="fbh-head">
+    <span class="fbh-title">Bid Helper</span>
+    <div class="fbh-head-right">
+      <label class="fbh-switch" title="Enable / disable">
+        <input id="fbh-enabled" type="checkbox" />
+        <span>On</span>
+      </label>
+      <button id="fbh-history" title="Bid history">&#128203;</button>
+      <button id="fbh-theme" title="Toggle dark / light">&#127769;</button>
+      <button id="fbh-settings" title="Settings">&#9881;</button>
+    </div>
+  </header>
+
+  <label id="fbh-autoscrape-row" class="fbh-autoscrape" title="When off, click Draft with AI to build the bid">
+    <input id="fbh-autoscrape" type="checkbox" />
+    <span>Auto-build bid (amount, days &amp; proposal)</span>
+  </label>
+
+  <div id="fbh-empty" class="fbh-empty">Open a Freelancer project page to start.</div>
+
+  <section id="fbh-profile" hidden>
+    <div class="fbh-project-title">Your bidding profile</div>
+    <p class="fbh-note" style="margin-top:0">Capture your name, rate, role and skills from this Freelancer profile page. Saved automatically &mdash; edit anything and Save.</p>
+    <button id="fbh-grab-profile" class="fbh-primary fbh-block">Get profile from this page</button>
+    <div class="fbh-field"><label>Name</label><input id="fbh-pf-name" type="text" /></div>
+    <div class="fbh-field"><label>Role / headline</label><input id="fbh-pf-role" type="text" /></div>
+    <div class="fbh-row">
+      <label>Experience (yrs) <input id="fbh-pf-years" type="number" min="0" /></label>
+      <label>Hourly rate ($) <input id="fbh-pf-rate" type="number" min="0" /></label>
+    </div>
+    <div class="fbh-field"><label>Core skills (comma-separated)</label><input id="fbh-pf-skills" type="text" /></div>
+    <div id="fbh-pf-standing" class="fbh-pf-standing"></div>
+    <div class="fbh-buttons">
+      <button id="fbh-profile-save" class="fbh-primary">Save</button>
+    </div>
+    <div class="fbh-status" id="fbh-profile-status"></div>
+    <p class="fbh-note">More fields (matching criteria, bid strategy) are in <a href="#" id="fbh-open-options">Settings</a>.</p>
+  </section>
+
+  <main id="fbh-helper" hidden>
+    <div class="fbh-project-title" id="fbh-project-title"></div>
+
+    <div id="fbh-verdict" class="fbh-verdict fbh-pending">
+      <div class="fbh-rec">Verifying&hellip;</div>
+      <div class="fbh-bars">
+        <div class="fbh-bar"><label>Profile fit</label><div class="fbh-meter"><span id="fbh-fit-fill"></span></div><span id="fbh-fit-val">&mdash;</span></div>
+        <div class="fbh-bar"><label>Scam risk</label><div class="fbh-meter fbh-risk-meter"><span id="fbh-risk-fill"></span></div><span id="fbh-risk-val">&mdash;</span></div>
+      </div>
+      <div id="fbh-flags" class="fbh-flags"></div>
+      <div id="fbh-summary" class="fbh-summary"></div>
+    </div>
+
+    <div class="fbh-status" id="fbh-status"></div>
+
+    <div class="fbh-row">
+      <label>Amount <input id="fbh-amount" type="number" min="0" /></label>
+      <label>Days <input id="fbh-days" type="number" min="1" /></label>
+    </div>
+
+    <label class="fbh-extra-label">Extra instructions for the AI (style, must-haves) &mdash; remembered
+      <textarea id="fbh-extra" rows="3" placeholder="e.g. casual tone; mention I'm in their timezone; keep under 4 sentences; ask one question"></textarea>
+    </label>
+
+    <textarea id="fbh-proposal" rows="10" placeholder="Click Draft with AI &mdash; the proposal appears here&hellip;"></textarea>
+
+    <div class="fbh-buttons">
+      <button id="fbh-verify">Re-verify</button>
+      <button id="fbh-ai">Draft with AI</button>
+    </div>
+    <div class="fbh-buttons">
+      <button id="fbh-apply" class="fbh-primary">Fill bid form</button>
+    </div>
+    <p class="fbh-note">Fill bid form fills your bid and clicks Place Bid for you. Review the amount and proposal first.</p>
+  </main>
+
+  <div id="fbh-modal-root"></div>
+
+  <script src="../lib/storage.js"></script>
+  <script src="../lib/scamRules.js"></script>
+  <script src="../lib/bidStrategy.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
